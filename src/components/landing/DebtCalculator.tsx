@@ -47,7 +47,7 @@ export function DebtCalculator() {
               value={[totalDebt]}
               max={100000}
               step={1000}
-              onValueChange={(v) => setTotalDebt(v[0])}
+              onValueChange={(v) => setTotalDebt((v as number[])[0])}
             />
           </div>
 
@@ -60,7 +60,7 @@ export function DebtCalculator() {
               value={[interestRate]}
               max={40}
               step={1}
-              onValueChange={(v) => setInterestRate(v[0])}
+              onValueChange={(v) => setInterestRate((v as number[])[0])}
             />
           </div>
 
@@ -73,7 +73,7 @@ export function DebtCalculator() {
               value={[monthlyPayment]}
               max={5000}
               step={50}
-              onValueChange={(v) => setMonthlyPayment(v[0])}
+              onValueChange={(v) => setMonthlyPayment((v as number[])[0])}
             />
           </div>
         </div>

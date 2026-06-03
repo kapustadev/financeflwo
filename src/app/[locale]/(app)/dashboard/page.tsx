@@ -2,17 +2,17 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
+import { Progress, ProgressTrack, ProgressIndicator } from "@/components/ui/progress";
 import { Plus, Wallet, TrendingDown, Target, Bot, CreditCard, Sparkles } from "lucide-react";
 
 export default function DashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-          <p className="text-slate-500">Welcome back! Here's your financial situation.</p>
+          <p className="text-slate-500">Welcome back! Here&apos;s your financial situation.</p>
         </div>
         <div className="flex gap-2">
           <Button className="bg-indigo-600 hover:bg-indigo-700">
@@ -69,7 +69,11 @@ export default function DashboardPage() {
                 <div className="font-semibold text-lg">Oct 15 ($450)</div>
               </div>
             </div>
-            <Progress value={17} className="h-2 bg-indigo-900/50" indicatorClassName="bg-white" />
+            <Progress value={17}>
+              <ProgressTrack className="h-2 bg-indigo-900/50 w-full">
+                <ProgressIndicator className="bg-white" />
+              </ProgressTrack>
+            </Progress>
             <div className="flex justify-between text-xs mt-2 text-indigo-100">
               <span>17% paid off</span>
               <span>Est. completion: Mar 2028</span>
@@ -95,7 +99,9 @@ export default function DashboardPage() {
               </div>
               <div>
                 <h4 className="font-semibold text-slate-900">Pay extra $50 towards Credit Card</h4>
-                <p className="text-sm text-slate-600 mt-1">By reallocating your entertainment budget this week, you can save $120 in total interest and finish 1 month earlier.</p>
+                <p className="text-sm text-slate-600 mt-1">
+                  By reallocating your entertainment budget this week, you can save $120 in total interest and finish 1 month earlier.
+                </p>
                 <Button size="sm" variant="outline" className="mt-3 text-indigo-600 border-indigo-200 hover:bg-indigo-50">
                   Apply Strategy
                 </Button>

@@ -4,7 +4,19 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Vercel optimizations
+  poweredByHeader: false,
+
+  // Generate standalone output for Vercel
+  // output: "standalone", // uncomment if deploying via Docker
+
+  // Image optimization
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "avatars.githubusercontent.com" },
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
+    ],
+  },
 };
 
 export default withNextIntl(nextConfig);

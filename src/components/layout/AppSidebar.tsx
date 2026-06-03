@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/navigation"; // Wait, I haven't setup next-intl navigation yet. Let's use next/link for MVP or just generic links.
+import { Link } from "@/i18n/routing";
 import {
   Sidebar,
   SidebarContent,

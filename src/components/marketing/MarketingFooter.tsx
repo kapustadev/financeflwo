@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { TrendingDown, Twitter, Github, Linkedin } from "lucide-react";
+import { TrendingDown, Twitter, GitBranch, Linkedin } from "lucide-react";
 
 const footerLinks = {
   Product: ["Features", "Pricing", "How it works", "Changelog"],
@@ -26,7 +26,7 @@ export function MarketingFooter() {
               The AI-powered debt freedom platform. Know exactly when you'll be debt-free.
             </p>
             <div className="flex gap-3">
-              {[Twitter, Github, Linkedin].map((Icon, i) => (
+              {[Twitter, GitBranch, Linkedin].map((Icon, i) => (
                 <a key={i} href="#"
                   className="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-slate-700 transition-colors">
                   <Icon className="w-4 h-4" />

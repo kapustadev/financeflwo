@@ -23,6 +23,19 @@ export async function addDebt(data: {
 }) {
   const userId = await getUserId();
   
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { debts: true },
+  });
+
+  if (!user) throw new Error("User not found");
+
+  const hasActiveSubscription = user.stripeCurrentPeriodEnd && user.stripeCurrentPeriodEnd.getTime() > Date.now();
+  
+  if (!hasActiveSubscription && user.debts.length >= 3) {
+    throw new Error("Free plan is limited to 3 debts. Please upgrade to Pro.");
+  }
+
   await prisma.debt.create({
     data: {
       ...data,

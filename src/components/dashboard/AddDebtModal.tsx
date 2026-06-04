@@ -19,9 +19,12 @@ export function AddDebtModal() {
   const [interestRate, setInterestRate] = useState("");
   const [minimumPayment, setMinimumPayment] = useState("");
 
+    const [errorMsg, setErrorMsg] = useState("");
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
 
     try {
       await addDebt({
@@ -37,8 +40,9 @@ export function AddDebtModal() {
       setInterestRate("");
       setMinimumPayment("");
       setType("CREDIT_CARD");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      setErrorMsg(error.message || "Failed to add debt");
     } finally {
       setLoading(false);
     }
@@ -62,6 +66,16 @@ export function AddDebtModal() {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 pt-4">
+          {errorMsg && (
+            <div className="p-3 bg-rose-50 text-rose-600 rounded-xl text-sm font-medium border border-rose-100 flex items-center justify-between">
+              <span>{errorMsg}</span>
+              {errorMsg.includes("Pro") && (
+                <Button type="button" variant="link" className="text-rose-700 h-auto p-0" onClick={() => window.location.href = '/en/pricing'}>
+                  Upgrade
+                </Button>
+              )}
+            </div>
+          )}
           <div className="space-y-2">
             <Label htmlFor="name">Debt Name</Label>
             <Input 

@@ -182,8 +182,47 @@ export default function PricingPage() {
                       ))}
                     </ul>
 
-                    <NextLink href="/en/auth/register"
-                      className={`block text-center font-bold py-3.5 rounded-2xl transition-all text-sm sm:text-base ${
+                    <button 
+                      onClick={() => {
+                        if (plan.name === "Free") {
+                          window.location.href = "/en/auth/register";
+                          return;
+                        }
+                        
+                        // Pick correct price ID from env based on plan and billing interval
+                        let priceId = "";
+                        if (plan.name === "Pro") {
+                          priceId = annual ? process.env.NEXT_PUBLIC_STRIPE_PRO_ANNUAL_PRICE_ID! : process.env.NEXT_PUBLIC_STRIPE_PRO_MONTHLY_PRICE_ID!;
+                        } else if (plan.name === "Family") {
+                          priceId = annual ? process.env.NEXT_PUBLIC_STRIPE_FAMILY_ANNUAL_PRICE_ID! : process.env.NEXT_PUBLIC_STRIPE_FAMILY_MONTHLY_PRICE_ID!;
+                        }
+                        
+                        if (!priceId) {
+                          window.location.href = "/en/auth/register";
+                          return;
+                        }
+
+                        // Call checkout
+                        fetch("/api/stripe/checkout", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ priceId }),
+                        })
+                        .then(res => {
+                          if (res.status === 401) {
+                            window.location.href = "/en/auth/register";
+                            return null;
+                          }
+                          return res.json();
+                        })
+                        .then(data => {
+                          if (data?.url) {
+                            window.location.href = data.url;
+                          }
+                        })
+                        .catch(err => console.error(err));
+                      }}
+                      className={`block w-full text-center font-bold py-3.5 rounded-2xl transition-all text-sm sm:text-base ${
                         plan.highlight
                           ? "bg-white text-indigo-600 hover:bg-indigo-50 shadow-lg"
                           : plan.name === "Family"
@@ -191,7 +230,7 @@ export default function PricingPage() {
                           : "bg-slate-100 text-slate-800 hover:bg-slate-200"
                       }`}>
                       {plan.cta}
-                    </NextLink>
+                    </button>
                   </div>
                 </div>
               );

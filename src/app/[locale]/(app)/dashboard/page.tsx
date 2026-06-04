@@ -6,6 +6,7 @@ import { getDashboardData } from "@/actions/finance";
 import { calculateDebtPayoff } from "@/lib/calculations/debt";
 import { AddDebtModal } from "@/components/dashboard/AddDebtModal";
 import { AddTransactionModal } from "@/components/dashboard/AddTransactionModal";
+import { AICoachChat } from "@/components/dashboard/AICoachChat";
 
 export default async function DashboardPage() {
   const data = await getDashboardData();
@@ -136,37 +137,9 @@ export default async function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Block 3: AI Coach */}
-        <Card className="col-span-1 md:col-span-2 border border-indigo-100 bg-indigo-50/50 shadow-sm shadow-indigo-100/50">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-indigo-900">
-              <Bot className="w-5 h-5 text-indigo-600" />
-              AI Coach Recommendations
-            </CardTitle>
-            <CardDescription>Your personalized daily action plan</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {totalDebtBalance > 0 ? (
-              <div className="p-4 bg-white rounded-xl border border-indigo-100 flex gap-4">
-                <div className="bg-emerald-100 text-emerald-600 p-2 rounded-lg h-fit">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-slate-900">Avalanche Strategy is optimal for you</h4>
-                  <p className="text-sm text-slate-600 mt-1">
-                    Based on your {debts.length} debts, using the Avalanche method (paying highest interest first) will save you <strong>${payoffPlan.totalInterestPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong> in total interest.
-                  </p>
-                  <Button size="sm" variant="outline" className="mt-3 text-indigo-600 border-indigo-200 hover:bg-indigo-50">
-                    View Full Plan
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <div className="p-4 bg-white rounded-xl border border-indigo-100 text-slate-500 text-sm">
-                Add your debts and income to receive personalized AI recommendations.
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <div className="col-span-1 md:col-span-2">
+          <AICoachChat />
+        </div>
 
         {/* Block 4: Quick Actions */}
         <Card className="col-span-1 border-0 shadow-sm shadow-slate-200">

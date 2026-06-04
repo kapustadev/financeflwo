@@ -4,8 +4,9 @@ import { PrismaPg } from "@prisma/adapter-pg";
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
-// Instantiate pg pool and adapter
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+// Instantiate pg pool and adapter using Vercel's Supabase env vars if DATABASE_URL is missing
+const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL;
+const pool = new Pool({ connectionString });
 const adapter = new PrismaPg(pool);
 
 export const prisma =

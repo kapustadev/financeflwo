@@ -57,69 +57,75 @@ export default function RegisterPage() {
   };
 
   return (
-    <Card className="border-0 shadow-xl shadow-slate-200/50">
-      <CardHeader className="space-y-2 text-center pb-6">
-        <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-          Create Account
-        </CardTitle>
-        <CardDescription>
-          Start your journey to financial freedom
-        </CardDescription>
-      </CardHeader>
-      <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-4">
-          {error && (
-            <div className="bg-red-50 text-red-500 p-3 rounded-md text-sm text-center">
-              {error}
+    <div className="gradient-card relative overflow-hidden rounded-[2rem] shadow-2xl shadow-indigo-500/20 p-px">
+      <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent z-0" />
+      <Card className="relative z-10 border-0 bg-white/95 backdrop-blur-xl rounded-[calc(2rem-1px)]">
+        <CardHeader className="space-y-3 text-center pb-8 pt-8">
+          <CardTitle className="text-3xl font-black bg-gradient-to-r from-slate-900 to-indigo-900 bg-clip-text text-transparent">
+            Create Account
+          </CardTitle>
+          <CardDescription className="text-slate-500 font-medium text-base">
+            Start your journey to financial freedom
+          </CardDescription>
+        </CardHeader>
+        <form onSubmit={handleSubmit}>
+          <CardContent className="space-y-5 px-8">
+            {error && (
+              <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-2xl text-sm font-medium text-center">
+                {error}
+              </div>
+            )}
+            <div className="space-y-2.5">
+              <Label htmlFor="name" className="text-slate-700 font-semibold">Full Name</Label>
+              <Input 
+                id="name" 
+                placeholder="John Doe" 
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required 
+                disabled={loading}
+                className="h-12 rounded-xl bg-slate-50 border-slate-200 focus-visible:ring-indigo-500"
+              />
             </div>
-          )}
-          <div className="space-y-2">
-            <Label htmlFor="name">Full Name</Label>
-            <Input 
-              id="name" 
-              placeholder="John Doe" 
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required 
-              disabled={loading}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input 
-              id="email" 
-              type="email" 
-              placeholder="john@example.com" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required 
-              disabled={loading}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input 
-              id="password" 
-              type="password" 
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required 
-              disabled={loading}
-            />
-          </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-4 pt-2">
-          <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700" disabled={loading}>
-            {loading ? "Creating account..." : "Create Account"}
-          </Button>
-          <div className="text-center text-sm text-slate-500">
-            Already have an account?{" "}
-            <NextLink href={`/${locale}/auth/login`} className="font-medium text-indigo-600 hover:text-indigo-500">
-              Sign in
-            </NextLink>
-          </div>
-        </CardFooter>
-      </form>
-    </Card>
+            <div className="space-y-2.5">
+              <Label htmlFor="email" className="text-slate-700 font-semibold">Email</Label>
+              <Input 
+                id="email" 
+                type="email" 
+                placeholder="john@example.com" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required 
+                disabled={loading}
+                className="h-12 rounded-xl bg-slate-50 border-slate-200 focus-visible:ring-indigo-500"
+              />
+            </div>
+            <div className="space-y-2.5">
+              <Label htmlFor="password" className="text-slate-700 font-semibold">Password</Label>
+              <Input 
+                id="password" 
+                type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required 
+                disabled={loading}
+                className="h-12 rounded-xl bg-slate-50 border-slate-200 focus-visible:ring-indigo-500"
+              />
+            </div>
+          </CardContent>
+          <CardFooter className="flex flex-col gap-5 pt-6 pb-8 px-8">
+            <Button type="submit" className="w-full h-14 text-base font-bold gradient-primary text-white rounded-xl shadow-lg shadow-indigo-500/30 hover:opacity-90 transition-opacity" disabled={loading}>
+              {loading ? "Creating account..." : "Create Account"}
+            </Button>
+            <div className="text-center text-sm font-medium text-slate-500">
+              Already have an account?{" "}
+              <NextLink href={`/${locale}/auth/login`} className="font-bold text-indigo-600 hover:text-indigo-700 transition-colors">
+                Sign in
+              </NextLink>
+            </div>
+          </CardFooter>
+        </form>
+      </Card>
+    </div>
   );
 }

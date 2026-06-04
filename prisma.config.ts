@@ -8,6 +8,6 @@ export default defineConfig({
   },
   datasource: {
     // Pooled connection (PgBouncer) — used by Prisma Client for queries
-    url: process.env["DATABASE_URL"],
+    url: process.env["DATABASE_URL"] || process.env["POSTGRES_PRISMA_URL"],
   },
 });

@@ -47,20 +47,35 @@ export function MarketingNav() {
           })}
         </div>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <NextLink
-            href="/en/auth/login"
-            className="text-sm font-medium text-slate-600 hover:text-slate-900 px-4 py-2 transition-colors"
-          >
-            Sign in
-          </NextLink>
-          <NextLink
-            href="/en/auth/register"
-            className="text-sm font-bold text-white gradient-primary px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-indigo-500/30"
-          >
-            Start Free Trial
-          </NextLink>
+        {/* Desktop CTA & Options */}
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-2 border-r border-slate-200 pr-4">
+            <select className="bg-transparent text-sm font-medium text-slate-600 outline-none cursor-pointer">
+              <option value="en">EN</option>
+              <option value="ru">RU</option>
+              <option value="uk">UK</option>
+              <option value="pl">PL</option>
+            </select>
+            <select className="bg-transparent text-sm font-medium text-slate-600 outline-none cursor-pointer">
+              <option value="usd">USD ($)</option>
+              <option value="eur">EUR (€)</option>
+              <option value="uah">UAH (₴)</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-3">
+            <NextLink
+              href="/en/auth/login"
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2 transition-colors"
+            >
+              Sign in
+            </NextLink>
+            <NextLink
+              href="/en/auth/register"
+              className="text-sm font-bold text-white gradient-primary px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-indigo-500/30"
+            >
+              Start Free Trial
+            </NextLink>
+          </div>
         </div>
 
         {/* Mobile toggle */}
@@ -92,6 +107,19 @@ export function MarketingNav() {
             );
           })}
           <div className="pt-3 border-t border-slate-100 space-y-2 mt-2">
+            <div className="flex items-center gap-4 py-2 px-2 border-b border-slate-50 mb-2">
+              <select className="bg-transparent text-sm font-medium text-slate-600 outline-none w-1/2">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
+                <option value="pl">Polski</option>
+              </select>
+              <select className="bg-transparent text-sm font-medium text-slate-600 outline-none w-1/2">
+                <option value="usd">USD ($)</option>
+                <option value="eur">EUR (€)</option>
+                <option value="uah">UAH (₴)</option>
+              </select>
+            </div>
             <NextLink href="/en/auth/login" onClick={() => setMobileOpen(false)}
               className="block text-center py-2.5 text-slate-600 font-medium text-sm rounded-xl border border-slate-200">
               Sign in
